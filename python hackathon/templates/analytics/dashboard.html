@@ -1,0 +1,225 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Focused Environmental Analytics Console{% endblock %}
+
+{% block content %}
+{% if error %}
+<div class="alert alert-danger" role="alert">{{ error }}</div>
+{% else %}
+
+<!-- KPI Quick View -->
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="glass-card text-center border-start border-info border-4">
+            <div class="text-muted small mb-1 text-uppercase fw-bold">Avg AQI</div>
+            <div class="kpi-value">{{ avg_aqi }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center border-start border-danger border-4">
+            <div class="text-muted small mb-1 text-uppercase fw-bold">Peak AQI</div>
+            <div class="kpi-value">{{ max_aqi }}</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center border-start border-warning border-4">
+            <div class="text-muted small mb-1 text-uppercase fw-bold">City Filter</div>
+            <form action="" method="GET">
+                <select name="city" class="form-select bg-dark text-white border-secondary mt-2" onchange="this.form.submit()">
+                    <option value="">-- All Cities (National) --</option>
+                    {% for city in cities %}
+                        <option value="{{ city }}" {% if selected_city == city %}selected{% endif %}>{{ city }}</option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Graph Selector -->
+<div class="glass-card mb-4 bg-gradient d-flex align-items-center justify-content-between p-4">
+    <div class="me-4">
+        <h5 class="mb-1"><i class="fas fa-chart-pie me-2 text-primary"></i>Analytics Perspective</h5>
+        <p class="text-muted small mb-0">Select a specific dimension to explore the dataset analysis.</p>
+    </div>
+    <select id="graph-selector" class="form-select form-select-lg w-50 bg-dark text-white border-primary shadow-sm">
+        <option value="trend">1. Historical AQI Trends</option>
+        <option value="seasonal">2. Seasonal Patterns</option>
+        <option value="correlation">3. Multi-Variable Correlation</option>
+        <option value="hotspots">4. Urban Hotspot Comparison</option>
+        <option value="health">5. Public Health & SDG Impact</option>
+    </select>
+</div>
+
+<!-- Dynamic Graph Content Area -->
+<div id="display-area">
+    
+    <!-- 1. TREND BLOCK -->
+    <div id="block-trend" class="graph-block">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card mb-4">
+                    <h5 class="mb-4">Historical Performance Trend</h5>
+                    <div class="chart-container">{{ figures.trend|safe }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card h-100">
+                    <h5 class="mb-4 text-primary">What we have analysed:</h5>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for point in insights.trend %}
+                        <li class="list-group-item bg-transparent text-muted small border-secondary border-opacity-25 py-3">
+                            <i class="fas fa-check-circle text-info me-2"></i> {{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. SEASONAL BLOCK -->
+    <div id="block-seasonal" class="graph-block" style="display:none;">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card mb-4">
+                    <h5 class="mb-4">Average AQI by Season</h5>
+                    <div class="chart-container">{{ figures.season|safe }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card h-100">
+                    <h5 class="mb-4 text-primary">What we have analysed:</h5>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for point in insights.seasonal %}
+                        <li class="list-group-item bg-transparent text-muted small border-secondary border-opacity-25 py-3">
+                            <i class="fas fa-calendar-check text-info me-2"></i> {{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CORRELATION BLOCK -->
+    <div id="block-correlation" class="graph-block" style="display:none;">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="glass-card mb-4">
+                    <h5 class="mb-4">AQI vs Temperature Density Profiling</h5>
+                    <div class="chart-container">{{ figures.corr_temp|safe }}</div>
+                </div>
+                <div class="glass-card">
+                    <h5 class="mb-4">Cross-Variable Matrix</h5>
+                    <div class="chart-container">{{ figures.heatmap|safe }}</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card h-100">
+                    <h5 class="mb-4 text-primary">What we have analysed:</h5>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for point in insights.correlation %}
+                        <li class="list-group-item bg-transparent text-muted small border-secondary border-opacity-25 py-3">
+                            <i class="fas fa-sync-alt text-info me-2"></i> {{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. HOTSPOTS BLOCK -->
+    <div id="block-hotspots" class="graph-block" style="display:none;">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="glass-card mb-4">
+                    <h5 class="mb-4">Regional Hotspot Mapping</h5>
+                    <div class="chart-container">{{ figures.hotspots|safe }}</div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="glass-card h-100">
+                    <h5 class="mb-4 text-primary">What we have analysed:</h5>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for point in insights.hotspots %}
+                        <li class="list-group-item bg-transparent text-muted small border-secondary border-opacity-25 py-3">
+                            <i class="fas fa-map-pin text-info me-2"></i> {{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. HEALTH BLOCK -->
+    <div id="block-health" class="graph-block" style="display:none;">
+            <!-- Removed Pollutant Fingerprint per request -->
+            <div class="col-lg-7">
+                <div class="glass-card mb-4">
+                    <h5 class="mb-4">Health Risk Levels (SDG 3)</h5>
+                    <div class="chart-container">{{ figures.health|safe }}</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card h-100">
+                    <h5 class="mb-4 text-primary">What we have analysed:</h5>
+                    <ul class="list-group list-group-flush bg-transparent">
+                        {% for point in insights.health %}
+                        <li class="list-group-item bg-transparent text-muted small border-secondary border-opacity-25 py-3">
+                            <i class="fas fa-heartbeat text-info me-2"></i> {{ point }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    <div class="mt-4 p-3 border border-secondary border-opacity-25 rounded bg-dark bg-opacity-25 small">
+                        <strong>SDG Mapping Implemented:</strong>
+                        <p class="text-muted mt-2 mb-0">Mapped to SDG 3.9 (Reduce illnesses from pollution) and 11.6 (Air quality in cities).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selector = document.getElementById('graph-selector');
+    const blocks = document.querySelectorAll('.graph-block');
+
+    selector.addEventListener('change', function() {
+        const targetId = 'block-' + this.value;
+        
+        // Hide all blocks with a fade effect
+        blocks.forEach(block => {
+            block.style.opacity = '0';
+            setTimeout(() => {
+                block.style.display = 'none';
+                
+                // Show selected block
+                if (block.id === targetId) {
+                    block.style.display = 'block';
+                    setTimeout(() => {
+                        block.style.opacity = '1';
+                    }, 50);
+                }
+            }, 200);
+        });
+    });
+});
+</script>
+<style>
+.graph-block {
+    transition: opacity 0.3s ease;
+}
+.list-group-item {
+    border-radius: 0 !important;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Health Impact & SDG Mapping{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h5 class="mb-4">Health Risk Classification (SDG 3)</h5>
+            <p class="text-muted small">Distribution of observation days categorized by health risk levels.</p>
+            <div class="chart-container">
+                {{ health_chart|safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h5 class="mb-4">Pollutant Mix Breakdown</h5>
+            <p class="text-muted small">Contribution of various pollutants to the overall air quality profile.</p>
+            <div class="chart-container">
+                {{ pollutant_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card">
+    <h5 class="mb-4">Sustainable Development Goal (SDG) Alignment</h5>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="p-3 border rounded border-primary h-100">
+                <h6 class="text-primary fw-bold">SDG 3: Good Health</h6>
+                <p class="small text-muted">Our analysis provides health classification insights, helping identify periods of high respiratory risk in urban populations.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded border-warning h-100">
+                <h6 class="text-warning fw-bold">SDG 11: Sustainable Cities</h6>
+                <p class="small text-muted">By identifying city-wise pollution hotspots, we pinpoint urban centers requiring urgent infrastructure and policy intervention.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="p-3 border rounded border-info h-100">
+                <h6 class="text-info fw-bold">SDG 13: Climate Action</h6>
+                <p class="small text-muted">Correlation mapping between AQI and weather variables (humidity, wind) underscores the interdependency of air quality and climate patterns.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

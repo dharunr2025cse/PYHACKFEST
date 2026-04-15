@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Seasonal Patterns{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="glass-card">
+            <h5 class="mb-4">Average AQI per Season</h5>
+            <p class="text-muted small">Comparison of pollution levels across Winter, Summer, Monsoon, and Post-Monsoon.</p>
+            <div class="chart-container">
+                {{ season_chart|safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card">
+            <h5 class="mb-4">Monthly Variance (Seasonal Box Plot)</h5>
+            <p class="text-muted small">Distribution showing peak pollution months and outliers.</p>
+            <div class="chart-container">
+                {{ monthly_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4 glass-card">
+    <h5>Insights on SDG 13: Climate Action</h5>
+    <p>Seasonal shifts in AQI often correlate with temperature inversions and wind patterns. This analysis highlights the impact of climatic seasons on urban air quality.</p>
+</div>
+{% endblock %}

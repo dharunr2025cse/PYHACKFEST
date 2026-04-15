@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Correlation Analysis{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="glass-card">
+            <h5 class="mb-4">Environmental Multi-Variable Correlation Matrix</h5>
+            <div class="chart-container">
+                {{ heatmap_chart|safe }}
+            </div>
+            <p class="text-muted mt-3 small">This heatmap visualizes the statistical relationship between AQI and meteorological factors (Temperature, Humidity, Wind).</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="glass-card">
+            <h5 class="mb-4">AQI vs Temperature (Celsius)</h5>
+            <div class="chart-container">
+                {{ corr_temp_chart|safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="glass-card">
+            <h5 class="mb-4">AQI vs Humidity Levels</h5>
+            <div class="chart-container">
+                {{ corr_hum_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

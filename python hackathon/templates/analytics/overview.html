@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <div class="text-muted small mb-2 text-uppercase fw-bold">Avg National AQI</div>
+            <div class="kpi-value">{{ avg_aqi }}</div>
+            <div class="text-info small mt-2">Overall Period Average</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <div class="text-muted small mb-2 text-uppercase fw-bold">Peak AQI Recorded</div>
+            <div class="kpi-value text-danger">{{ max_aqi }}</div>
+            <div class="text-muted small mt-2">Critical Pollution Event</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <div class="text-muted small mb-2 text-uppercase fw-bold">Most Impacted City</div>
+            <div class="kpi-value text-warning" style="font-size: 1.5rem;">{{ peak_city }}</div>
+            <div class="text-muted small mt-2">High Frequency Hotspot</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card h-100">
+            <h5 class="mb-4">AQI Trend Analysis (2015 - 2020)</h5>
+            <div class="chart-container">
+                {{ trend_chart|safe }}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="glass-card h-100">
+            <h5 class="mb-4">AQI Bucket Distribution</h5>
+            <div class="chart-container">
+                {{ pie_chart|safe }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
